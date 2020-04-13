@@ -21,3 +21,17 @@ That's quite possible; open an [issue](https://github.com/eyalroz/cuda-kat/issue
 ### I believe `cuda-kat` has some unnecessary/redundant code in it
 
 That's also possible; open an [issue](https://github.com/eyalroz/cuda-kat/issues) about it and try to convince me to remove it.
+
+### How good is the unit test coverage of the library?
+
+For now, coverage is not assessed automatically (and it's not clear this will work well with GPU kernel code; and there's the question of which types need to have templates instantiated for them, etc.)
+
+A rough answer is that every freestanding function in the `on_device` directory has (AFAICT and at the time of writing) an associated test case. Some of these may be more thorough, others may only test typical usage. There are no "I'm sure it works" functions. As far as container classes are concerned, I've adopted test suites from one or the other standard C++ libraries, but coverage may still be a bit lacking. Particularly, they have not been thoroughly tested with a plethora of element types.
+
+See also [issue #24](https://github.com/eyalroz/cuda-kat/issues/24).
+
+### Is `kat::span` like [std::span](https://en.cppreference.com/w/cpp/container/span) or like `gsl::span`?
+
+While it's true that `gsl-lite`'s span class supports CUDA, and could ostensibly be used, I'vve added an adaptation / back-porting of the GNU libstdc++ library's `std::span` implementation. I am of two minds about this choice, as on the one hand, it's more standards-compliant, but on the other, `gsl::span` has some useful functionality missing.
+
+For now - its functionality is similar to `std::span` - but it is entirely C++11.
