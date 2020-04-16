@@ -18,22 +18,22 @@ CUDA's data types for grid and block dimensions, and positions within them, are 
 
 The five relevant entities in this respect are: 
 
-* the complete grid.
-* blocks.
-* warps.
+* the complete grid
+* blocks
+* warps
 * threads, which are also
 * lanes
 
 Now, functions typically regard two of these (E1, E2) call, and have one of the following forms:
 
-* What is the (possibly-multi-dimension) position of E1 within E2?
-* What is the linearized/single-dimension position of E1 within E2?
-* How many E1's are there within E2?
-* What is the first/last E1 within E2?
+* **What is the position of E1 within E2?**<br>(multi-dimension example: `warp::position_in_block()`<br>linearized/1-dim example: `warp::id_in_block()`)
+* **What are the dimensions of E2 in terms of E1's?**<br>(example `grid::dimensions_in_thread()`)
+* **How many E1's are there within E2?**<br>(example: `block::num_warps()`)
+* **What is the first/last position of an E1 within E2?**<br>(multi-dimension example: `warp::index_in_block_of_first_lane()`<br> linearized/1-dim example: `block::id_of_last_warp()`)
 
 ... and the above also have the variant of E1 being the current entity, so that the above becomes
 
-* What is the current E1's position within E2?
-* Is the current E1 the first/last of its kind within E2?
+* **What is the current E1's position within E2?**<br>(multi-dim example: `block::index_in_grid()`<br>linearized/1-dim example:`thread::global_id()`)
+* **Is the current E1 the first/last of its kind within E2?**<br>(example: `block::is_last_in_grid()`)
 
 **Note:** In CUDA, an "index" refers to a 3-dimensionl structure, not to the linearization into a single number. We respect this convention and have functions returning "indices" and ones returning "id"'s.
