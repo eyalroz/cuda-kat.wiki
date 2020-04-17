@@ -32,8 +32,10 @@ It should be emphasized that the cuda-kat facilities for addressing these issues
 
 ## Specific facilities provided
 
+
 * Uniformly-templated wrappers for CUDA on-device [builtins/intrinsics](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/on_device/builtins.cuh)
 * Efficient implementations for [functions which "feel like" builtins](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/on_device/non-builtins.cuh), but aren't actually available as such: 
+* CUDA-kernel-compatible versions of standard library data types and containers: [`std::tuple`](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/tuple.hpp), [`std::array`](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/containers/array.hpp), [`std::span`](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/containers/span.hpp), with supporting freestanding functions and traits.
 * Common collaboration primitives, uniformly templated, for selected or arbitrary types: 
   * [warp-scope](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/on_device/collaboration/warp.cuh)  (e.g. selection a leader lane, shuffling)
   * [block-scope](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/on_device/collaboration/block.cuh)
