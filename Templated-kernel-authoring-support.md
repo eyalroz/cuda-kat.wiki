@@ -32,6 +32,16 @@ It should be emphasized that the cuda-kat facilities for addressing these issues
 
 ## Specific facilities provided
 
-To be written!
+* Uniformly-templated wrappers for CUDA on-device [builtins/intrinsics](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/on_device/builtins.cuh)
+* Efficient implementations for [functions which "feel like" builtins](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/on_device/non-builtins.cuh), but aren't actually available as such: 
+* Common collaboration primitives, uniformly templated, for selected or arbitrary types: 
+  * [warp-scope](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/on_device/collaboration/warp.cuh)  (e.g. selection a leader lane, shuffling)
+  * [block-scope](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/on_device/collaboration/block.cuh)
+ (e.g. broadcasting some data over to all block threads)
+  * [grid-scope](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/on_device/collaboration/grid.cuh)
+ 
+   ... including collaborative implementations of standard-library algorithms, from `<algorithm>` and `<numeric>`.
 
-For now, just [have a look at the code](https://github.com/eyalroz/cuda-kat/issues) - it's really not that intimidating.
+* Runtime and compile-time [math primitives](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/on_device/math.cuh).
+* For debugging: [`std::stringstream`](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/on_device/streams/stringstream.cuh) and [`std::cout`-like](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/on_device/streams/printfing_ostream.cuh) classes, wrapping the use of CUDA's on-device `printf()` support.
+* Uniformly-templated [wrappers for atomic operations](https://github.com/eyalroz/cuda-kat/blob/master/src/kat/on_device/atomics.cuh) - with compare-and-swap based fallback implementations for types not supported directly.
