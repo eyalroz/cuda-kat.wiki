@@ -1,5 +1,7 @@
 Some frequently, or not-so-frequently, asked questions about the library which have not evolved into meriting a page of their own.
 
+## Facility-specific questions
+
 ### Is `kat::span` like [`std::span`](https://en.cppreference.com/w/cpp/container/span) or like `gsl::span`?
 
 While it's true that `gsl-lite`'s span class supports CUDA, and could ostensibly be used, I'vve added an adaptation / back-porting of the GNU libstdc++ library's `std::span` implementation. I am of two minds about this choice, as on the one hand, it's more standards-compliant, but on the other, `gsl::span` has some useful functionality missing.
@@ -37,6 +39,8 @@ See also [issue #24](https://github.com/eyalroz/cuda-kat/issues/24).
 [`cuda-api-wrappers`](https://github.com/eyalroz/cuda-api-wrappers) is a header-mostly library by the same (main) author as `cuda-kat`. It is a library for _host-side_ code, while cuda-kat is a library of _device-side_ code, or code which can work on both the device-side and the host side. `cuda-api-wrappers` is simply a different way to use the CUDA Runtime API - it does not provide additional functionality.
 
 There is no need to use `cuda-api-wrappers` for writing kernels (or related host-side code) with `cuda-kat`, and vice-versa - `cuda-api-wrappers` doesn't care what you wrote your kernel with and is not aware of `cuda-kat` facilities. However, the _unit tests_ for `cuda-kat` (which are built only as an option) do require `cuda-api-wrappers`.
+
+## Other general questions
 
 ### I believe something is missing from the library which really should be in it...
 
