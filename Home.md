@@ -1,3 +1,3 @@
-The cuda-kat wiki is not really up yet... proceed at your own peril.
+The `cuda-kat` wiki doesn't have that much structure, for now...
 
-Information on individual pages is, for now, partial and very much a work-in-progress.
+Please consult the list of available pages. Remember you can always open an [issue](/eyalroz/cuda-kat/issues) for a question or a feature request - or a suggestion for additional wiki content.
