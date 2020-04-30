@@ -1,12 +1,12 @@
 Some frequently, or not-so-frequently, asked questions about the library which have not evolved into meriting a page of their own.
 
-## Facility-specific questions
+## Questions regarding specific facilities
 
 ### Is `kat::span` like [`std::span`](https://en.cppreference.com/w/cpp/container/span) or like `gsl::span`?
 
-While it's true that `gsl-lite`'s span class supports CUDA, and could ostensibly be used, I'vve added an adaptation / back-porting of the GNU libstdc++ library's `std::span` implementation. I am of two minds about this choice, as on the one hand, it's more standards-compliant, but on the other, `gsl::span` has some useful functionality missing.
+`std::span`. While it's true that `gsl-lite`'s span class supports CUDA, so I could theoretically just use that - I've added an adaptation / back-porting of the GNU libstdc++ library's `std::span` implementation. I am of two minds about this choice, as on the one hand, it's more standards-compliant, but on the other, `gsl::span` has some useful functionality not in the standard.
 
-For now - its functionality is similar to `std::span` - but it is entirely C++11.
+Of course, it's entirely C++11, despite its functionality being similar to `std::span` (which was introduced in C++20).
 
 ### If `builtins::` functions translate to single PTX instructions, what's the use `ptx.cuh` and `on_device/ptx`?
 
@@ -14,15 +14,15 @@ The `builtins` code is type-generic - templated on the parameter type(s); the co
 
 ### Is the C string library implementation in `cuda-kat` optimized?
 
-No, it is a naive, non-collaborative, per-thread implementation.
+No, it is a naive, non-collaborative, per-thread implementation. With that in mind - there's nothing particular bad about to my knowledge.
 
 ### How good is the unit test coverage of the library?
 
-For now, coverage is not assessed automatically (and it's not clear this will work well with GPU kernel code; and there's the question of which types need to have templates instantiated for them, etc.)
+For now, coverage is not assessed by an automated (and it's not clear this will work well with GPU kernel code; and there's the question of which types need to have templates instantiated for them, etc.)
 
 A rough answer is that every freestanding function in the `on_device` directory has (AFAICT and at the time of writing) an associated test case. Some of these may be more thorough, others may only test typical usage. There are no "I'm sure it works" functions. As far as container classes are concerned, I've adopted test suites from one or the other standard C++ libraries, but coverage may still be a bit lacking. Particularly, they have not been thoroughly tested with a plethora of element types.
 
-See also [issue #24](https://github.com/eyalroz/cuda-kat/issues/24).
+See also [issue #24](https://github.com/eyalroz/cuda-kat/issues/24). I can also say that more than 100,000 individual checks are made as part of the unit tests, if you like big numbers :-P
 
 ## Relation to other projects/libraries
 
