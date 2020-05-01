@@ -37,6 +37,36 @@ Thrust's basic use paradigm is calling STL-like functions (transform, copy, fill
 3. `cuda-kat` does not require the use of its own owning data structures. Functions typically take pointers, or pointers and lengths.
 4. The data structures `cuda-kat` provide are CUDA-device-side-enabled versions of standard-library data structures (e.g. `span`, `array`, `tuple`).
 
+so the aim of these two libraries is quite distinct.
+
+### Does `cuda-kat` overlap the functionality in nVIDIA/Duane Merril's `cub` library?
+
+Somewhat. [cub](https://nvlabs.github.io/cub/) is listed as providing:
+
+* Parallel primitives
+  * Warp-wide "collective" primitives:<br>
+    Cooperative warp-wide prefix scan, reduction, etc.
+  * Block-wide "collective" primitives:<br>
+    Cooperative I/O, sort, scan, reduction, histogram, etc.
+* Device-wide primitives (invoked from the host side)
+* Utilities
+  * Fancy iterators
+  * Thread and thread block "I/O" (access pattern encapsulating objects)
+  * PTX intrinsics
+* Device, kernel, and storage management
+
+cuda-kat **doesn't** provide :
+
+* Device, kernel or storage management. See [cuda-api-wrappers](http://github.com/eyalroz/cuda-api-wrappers) for these, except for allocation.
+* Device-wide primitives run from the host side. It **does** provide a few templates for device-wide actions - which correspond to a data access pattern. 
+* Memory access-pattern-encapsulating objects. I'm not sure I like this approach; in partial stead of it, cuda-kat offers higher-order functions like `at_block_stride()`, `at_grid_stride()` and others.
+* Fancy iterators. Not a bad idea actually.
+
+cuda-kat **does** provide:
+
+* PTX intrinsics - a strict superset of what you'll find in cub.
+* Warp-wide "collective" primitives - some have corresponding primitives in cub, but many do not, especially ones which are more building-block-like.
+* Block-wide "collective" primitives - some have corresponding primitives in cub, but many do not, especially ones which are more building-block-like.
 
 ### Does `cuda-kat` overlap the functionality in `libcu++`?
 
