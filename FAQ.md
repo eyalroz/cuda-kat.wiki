@@ -28,7 +28,15 @@ See also [issue #24](https://github.com/eyalroz/cuda-kat/issues/24). I can also 
 
 ### Doesn't nVIDIA's Thrust library already provide a lot of standard-library like functionality?
 
-(Will be written soon.)
+Thrust's basic use paradigm is calling STL-like functions (transform, copy, fill, sum/accumulate etc.) - but instead of them executing on the CPU, with inputs and outputs in main system memory - they execute on the GPU, on thrust-specific "device vectors"; see [https://docs.nvidia.com/cuda/thrust/index.html#vectors](here).
+
+`cuda-kat` differs from this paradigm in several senses:
+
+1. It's a device-side library. Whatever STL-like functions it has are for execution within kernels (`__global__` functions) and `__device__` functions.
+2. Most functionality is at a more local scope, i.e. block, or warp, or thread. Of course, all threads execute the same code, but the data is usually block/warp/thread-specific and the results only shared with the rest of the block/warp or not shared at all.
+3. `cuda-kat` does not require the use of its own owning data structures. Functions typically take pointers, or pointers and lengths.
+4. The data structures `cuda-kat` provide are CUDA-device-side-enabled versions of standard-library data structures (e.g. `span`, `array`, `tuple`).
+
 
 ### Does `cuda-kat` overlap the functionality in `libcu++`?
 
