@@ -1,22 +1,27 @@
-Some frequently, or not-so-frequently, asked questions about the library which have not evolved into meriting a page of their own.
+
+| Table of contents|
+|:----------------|
+| Questions regarding specific facilities<br>- [Is `kat::span` like `std::span` or `gsl::span`?](#what-is-span-like)<br>- [What's the use in `ptx.cuh` and `on_device/ptx`?](#why-ptx-cuh)<br>- [Is the C string library optimized?](#c-string-opt)<br>Relation to other projects/libraries<br>- [Thrust](#vs-thrust)<br>- [libcu++](#vs-libcupp)<br>- [cub](#vs-cub)<br>- [cuda-api-wrappers](#vs-api-wrappers)<br>Other general questions<br>- [You're missing a feature](#missing-functionality")<br>- [You should drop a feature](#excessive-functionality")|
+
+Have another question? You can <a href="mailto:euyalroz@technion.ac.il">write me</a> and ask.
 
 ## Questions regarding specific facilities
 
-### Is `kat::span` like [`std::span`](https://en.cppreference.com/w/cpp/container/span) or like `gsl::span`?
+### <a name="what-is-span-like"> Is the cuda-kat's `kat::span` class more like `std::span` or like `gsl::span`?
 
-`std::span`. While it's true that `gsl-lite`'s span class supports CUDA, so I could theoretically just use that - I've added an adaptation / back-porting of the GNU libstdc++ library's `std::span` implementation. I am of two minds about this choice, as on the one hand, it's more standards-compliant, but on the other, `gsl::span` has some useful functionality not in the standard.
+It's more [`std::span`](https://en.cppreference.com/w/cpp/container/span). While it's true that `gsl-lite`'s span class supports CUDA, so I could theoretically just use that - I've added an adaptation / back-porting of the GNU libstdc++ library's `std::span` implementation. I am of two minds about this choice, as on the one hand, it's more standards-compliant, but on the other, `gsl::span` has some useful functionality not in the standard.
 
 Of course, it's entirely C++11, despite its functionality being similar to `std::span` (which was introduced in C++20).
 
-### If `builtins::` functions translate to single PTX instructions, what's the use `ptx.cuh` and `on_device/ptx`?
+### <a name="why-ptx-cuh"> If `builtins::` functions translate to single PTX instructions, what's the use in `ptx.cuh` and `on_device/ptx`?
 
 The `builtins` code is type-generic - templated on the parameter type(s); the code in ptx/ is not templated (essentially), and involves concrete types. Also, some functions in `builtins` use CUDA-supplied PTX instruction wrappers, while others use the ones we supply.
 
-### Is the C string library implementation in `cuda-kat` optimized?
+### <a name="c-string-opt"> Is the C string library implementation in `cuda-kat` optimized?
 
 No, it is a naive, non-collaborative, per-thread implementation. With that in mind - there's nothing particular bad about to my knowledge.
 
-### How good is the unit test coverage of the library?
+### <a name="unit-tests-good"> How good is the unit test coverage of the library?
 
 For now, coverage is not assessed by an automated (and it's not clear this will work well with GPU kernel code; and there's the question of which types need to have templates instantiated for them, etc.)
 
@@ -26,7 +31,7 @@ See also [issue #24](https://github.com/eyalroz/cuda-kat/issues/24). I can also 
 
 ## Relation to other projects/libraries
 
-### Doesn't nVIDIA's Thrust library already provide a lot of standard-library like functionality?
+### <a name="vs-thrust">Doesn't nVIDIA's Thrust library already provide a lot of standard-library like functionality?
 
 Thrust's basic use paradigm is calling STL-like functions (transform, copy, fill, sum/accumulate etc.) - but instead of them executing on the CPU, with inputs and outputs in main system memory - they execute on the GPU, on thrust-specific "device vectors"; see [https://docs.nvidia.com/cuda/thrust/index.html#vectors](here).
 
@@ -39,7 +44,7 @@ Thrust's basic use paradigm is calling STL-like functions (transform, copy, fill
 
 so the aim of these two libraries is quite distinct.
 
-### Does `cuda-kat` overlap the functionality in nVIDIA/Duane Merril's `cub` library?
+### <a name="vs-cub"> Does `cuda-kat` overlap the functionality in nVIDIA/Duane Merril's `cub` library?
 
 Somewhat. [cub](https://nvlabs.github.io/cub/) is listed as providing:
 
@@ -68,11 +73,11 @@ cuda-kat **does** provide:
 * Warp-wide "collective" primitives - some have corresponding primitives in cub, but many do not, especially ones which are more building-block-like.
 * Block-wide "collective" primitives - some have corresponding primitives in cub, but many do not, especially ones which are more building-block-like.
 
-### Does `cuda-kat` overlap the functionality in `libcu++`?
+### <a name="vs-libcupp"> Does `cuda-kat` overlap the functionality in `libcu++`?
 
 (Will be written soon.)
 
-### What is the relation between `cuda-kat` and `cuda-api-wrappers`?
+### <a name="vs-api-wrappers"> What is the relation between `cuda-kat` and `cuda-api-wrappers`?
 
 [`cuda-api-wrappers`](https://github.com/eyalroz/cuda-api-wrappers) is a header-mostly library by the same (main) author as `cuda-kat`. It is a library for _host-side_ code, while cuda-kat is a library of _device-side_ code, or code which can work on both the device-side and the host side. `cuda-api-wrappers` is simply a different way to use the CUDA Runtime API - it does not provide additional functionality.
 
@@ -80,11 +85,10 @@ There is no need to use `cuda-api-wrappers` for writing kernels (or related host
 
 ## Other general questions
 
-### I believe something is missing from the library which really should be in it...
+### <a name="missing-functionality"> I believe something is missing from the library which really should be in it...
 
 That's quite possible; open an [issue](https://github.com/eyalroz/cuda-kat/issues) about it and try to convince me. Better still - fork the repository,, implement that piece of functionality, add your code, write a unit test and make a Pull Request (PR).
 
-### I believe `cuda-kat` has some unnecessary/redundant code in it
+### <a name="excessive-functionality"> I believe `cuda-kat` should drop a feature or a facility
 
-That's also possible; open an [issue](https://github.com/eyalroz/cuda-kat/issues) about it and try to convince me to remove it.
-
+Open an [issue](https://github.com/eyalroz/cuda-kat/issues) about it and try to convince me to remove it.
